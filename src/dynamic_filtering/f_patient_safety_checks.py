@@ -25,7 +25,8 @@ def find_patient_safety_reasons(assessed_context: dict):
             "medical_history_and_medicines_reviewed",
             "therapy_must_not_be_interrupted",
             "additional_bleeding_risk_condition",
-            "bleeding_history_concern"]
+            "bleeding_history_concern",
+            "limited_access_to_emergency_care"]
     for question in required_questions:
         answer = patient_safety.get(question, "")
         if answer not in ["yes", "no"]:
@@ -50,6 +51,32 @@ def find_patient_safety_reasons(assessed_context: dict):
             has_anticoagulant = True
         if medication_class == "antiplatelet":
             has_antiplatelet = True
+    if has_anticoagulant:
+        cardioversion = patient_safety.get(
+            "anticoagulation_for_cardioversion", ""
+        )
+
+        if cardioversion not in ["yes", "no"]:
+            safety_reasons.append({
+                "reason": "missing_safety_information",
+                "missing_information": [
+                    "anticoagulation_for_cardioversion"
+                ]
+            })
+
+        elif (
+                cardioversion == "yes"
+                and patient_safety.get(
+            "therapy_must_not_be_interrupted", ""
+        ) != "yes"
+        ):
+            safety_reasons.append({
+                "reason": "inconsistent_cardioversion_answers",
+                "message": (
+                    "Anticoagulation for cardioversion must be marked "
+                    "as therapy that must not be interrupted."
+                )
+            })
     if has_anticoagulant and has_antiplatelet:
         duration = patient_safety.get("antithrombotic_treatment_duration", "")
         if duration not in ["long_term", "time_limited"]:

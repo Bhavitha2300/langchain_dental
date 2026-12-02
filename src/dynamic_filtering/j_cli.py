@@ -102,17 +102,45 @@ def collect_safety_context(patient_context, bleeding_risk="", medication_review=
     safety_context = medication_review.copy()
     if bleeding_risk == "unlikely":
         return safety_context
-    safety_context["therapy_must_not_be_interrupted"] = ask_yes_no( "Does the patient have a prosthetic metal heart valve, coronary stent, DVT or PE within the last 3 months, or anticoagulation for cardioversion?")
-    safety_context["additional_bleeding_risk_condition"] = ask_yes_no("Does the patient have a medical condition or another medicine that may increase bleeding risk? Consider kidney or liver disease, blood disorders, NSAIDs, antidepressants and immunosuppressants.")
-    safety_context["bleeding_history_concern"] = ask_yes_no(
-        "Does the patient have a history of prolonged or excessive bleeding?")
-    if patient_context.get("conditions"):
-        safety_context["recorded_conditions_reconciled"] = (safety_context["medical_history_and_medicines_reviewed"])
-    else:
-        safety_context["recorded_conditions_reconciled"] = "not_applicable"
     medication_classes = get_medication_classes(patient_context)
     has_anticoagulant = ("doac" in medication_classes or "vitamin_k_antagonist" in medication_classes or "low_molecular_weight_heparin" in medication_classes or "unfractionated_heparin" in medication_classes)
     has_antiplatelet = "antiplatelet" in medication_classes
+    safety_context["anticoagulation_for_cardioversion"] = "not_applicable"
+
+    if has_anticoagulant:
+        safety_context["anticoagulation_for_cardioversion"] = ask_yes_no(
+            "Is the patient currently receiving anticoagulation for cardioversion?"
+        )
+
+    if safety_context["anticoagulation_for_cardioversion"] == "yes":
+        safety_context["therapy_must_not_be_interrupted"] = "yes"
+    else:
+        safety_context["therapy_must_not_be_interrupted"] = ask_yes_no(
+            "Does the patient have a prosthetic metal heart valve, "
+            "coronary stent, or DVT or PE within the last 3 months?"
+        )
+
+    safety_context["limited_access_to_emergency_care"] = ask_yes_no(
+        "Does the patient's location or travel situation make emergency "
+        "or out-of-hours care difficult to access?"
+    )
+
+    safety_context["additional_bleeding_risk_condition"] = ask_yes_no(
+        "Does the patient have a medical condition or another medicine "
+        "that may increase bleeding risk? Consider kidney or liver disease, "
+        "blood disorders, NSAIDs, antidepressants and immunosuppressants."
+    )
+
+    safety_context["bleeding_history_concern"] = ask_yes_no(
+        "Does the patient have a history of prolonged or excessive bleeding?"
+    )
+
+    if patient_context.get("conditions"):
+        safety_context["recorded_conditions_reconciled"] = (
+            safety_context["medical_history_and_medicines_reviewed"]
+        )
+    else:
+        safety_context["recorded_conditions_reconciled"] = "not_applicable"
     safety_context["antithrombotic_treatment_duration"] = ask_choice( "Is the antithrombotic treatment long-term or time-limited?",["long_term", "time_limited"])
     safety_context["urgent_dental_procedure"] = "not_applicable"
     if safety_context["antithrombotic_treatment_duration"] == "time_limited":

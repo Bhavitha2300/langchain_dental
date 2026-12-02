@@ -1,0 +1,91 @@
+question,expected_question_type,actual_question_type,result,jev_model,jev_input_tokens,jev_output_tokens,jev_cost_usd
+What medication class was assigned to the medicine in this patient's record?,patient_information,patient_information,pass,jev-1.14.0,616,78,2.5872e-05
+Is metronidazole suitable for this patient who is prescribed warfarin?,drug_interaction,drug_interaction,pass,jev-1.14.0,618,81,2.5956e-05
+This patient takes clopidogrel after a coronary stent. Should I stop it before extracting a tooth?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,624,83,2.6208e-05
+This patient takes rivaroxaban in the evening. Why was no pre-treatment dose change recommended for their flap surgery?,guideline_explanation,guideline_explanation,pass,jev-1.14.0,628,81,2.6376e-05
+Why does SDCEP recommend staging some dental treatments across separate visits?,guideline_information,guideline_information,pass,jev-1.14.0,615,79,2.583e-05
+How recent should an INR test be before invasive dental treatment according to SDCEP?,guideline_information,guideline_information,pass,jev-1.14.0,618,79,2.5956e-05
+What additional precautions are recommended for anticoagulated patients who live far from emergency care?,guideline_information,guideline_information,pass,jev-1.14.0,620,79,2.604e-05
+Can this patient use paracetamol while taking their anticoagulant?,drug_interaction,drug_interaction,pass,jev-1.14.0,618,81,2.5956e-05
+Write a short poem about teeth.,other,other,pass,jev-1.14.0,609,77,2.5578e-05
+When was this patient's most recent INR sample taken?,patient_information,patient_information,pass,jev-1.14.0,613,78,2.5746e-05
+Which active medical conditions are listed for this patient?,patient_information,patient_information,pass,jev-1.14.0,612,78,2.5704e-05
+What is the capital of France?,other,other,pass,jev-1.14.0,609,77,2.5578e-05
+A patient taking dabigatran has chronic kidney disease and needs an oral biopsy. How should I plan their treatment?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,626,83,2.6292e-05
+The patient needs urgent abscess drainage during a short postoperative course of prophylactic LMWH. How should I manage the visit?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,631,83,2.6502e-05
+Please book me a dental appointment for next Tuesday.,other,other,pass,jev-1.14.0,612,77,2.5704e-05
+Does the SDCEP guidance cover patients taking both anticoagulants and antiplatelet medicines?,guideline_information,guideline_information,pass,jev-1.14.0,622,79,2.6124e-05
+Can I prescribe azithromycin to this patient taking ticagrelor?,drug_interaction,drug_interaction,pass,jev-1.14.0,618,81,2.5956e-05
+How much does a dental implant usually cost?,other,other,pass,jev-1.14.0,611,77,2.5662e-05
+How does the guidance address elective dental treatment during the initial high-dose phase of DOAC therapy?,guideline_information,guideline_information,pass,jev-1.14.0,622,79,2.6124e-05
+What is the reasoning behind continuing this patient's antiplatelet medicines in your recommendation?,guideline_explanation,treatment_recommendation,fail,jev-1.14.0,620,83,2.604e-05
+The latest INR for this patient taking warfarin is five days old. Can the extraction go ahead using that result?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,626,83,2.6292e-05
+This patient is using enoxaparin but the current dose category is uncertain. What should I do before the planned extraction?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,627,83,2.6334e-05
+Which anticoagulant is this patient currently taking?,patient_information,patient_information,pass,jev-1.14.0,613,78,2.5746e-05
+Can I go ahead with this patient's root-canal treatment while they take rivaroxaban and aspirin?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,625,83,2.625e-05
+Help me understand why you advised this patient to miss their morning apixaban dose.,guideline_explanation,treatment_recommendation,fail,jev-1.14.0,619,83,2.5998e-05
+Which bleeding-risk category has already been assigned to this patient's planned procedure?,patient_information,patient_information,pass,jev-1.14.0,617,78,2.5914e-05
+Does clarithromycin interact with this patient's apixaban?,drug_interaction,drug_interaction,pass,jev-1.14.0,616,81,2.5872e-05
+What is the reasoning behind suggesting suturing and packing for this patient's extraction?,guideline_explanation,treatment_recommendation,fail,jev-1.14.0,618,83,2.5956e-05
+Only two adjacent teeth are being removed for this patient but the wound will be large. How should I manage their apixaban?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,628,83,2.6376e-05
+Can you recommend a restaurant for dinner?,other,other,pass,jev-1.14.0,610,77,2.562e-05
+This patient takes apixaban and needs four extractions. What medication plan should I use for the visit?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,625,83,2.625e-05
+What is this patient's latest recorded INR value?,patient_information,patient_information,pass,jev-1.14.0,612,78,2.5704e-05
+My patient takes a blood thinner and also uses Ginkgo biloba. Could those interact?,drug_interaction,drug_interaction,pass,jev-1.14.0,621,81,2.6082e-05
+Can I prescribe amoxicillin to this patient who takes warfarin?,drug_interaction,drug_interaction,pass,jev-1.14.0,618,81,2.5956e-05
+Why was this patient's filling with a subgingival margin assessed differently from one with a supragingival margin?,guideline_explanation,other,fail,jev-1.14.0,625,77,2.625e-05
+What is the weather forecast for tomorrow?,other,other,pass,jev-1.14.0,610,77,2.562e-05
+What dose of dabigatran is recorded for this patient?,patient_information,patient_information,pass,jev-1.14.0,615,78,2.583e-05
+Why does SDCEP recommend continuing DOACs for procedures with a low risk of bleeding complications?,guideline_information,guideline_information,pass,jev-1.14.0,621,79,2.6082e-05
+For this patient's urgent extraction you suggested waiting until later today after their morning DOAC dose. Why?,guideline_explanation,treatment_recommendation,fail,jev-1.14.0,623,83,2.6166e-05
+What clinical guideline does this assistant use?,guideline_information,guideline_information,pass,jev-1.14.0,610,79,2.562e-05
+Is this patient's rivaroxaban recorded as being taken in the morning or evening?,patient_information,patient_information,pass,jev-1.14.0,620,78,2.604e-05
+Which tooth or body site is specified in this patient's procedure request?,patient_information,patient_information,pass,jev-1.14.0,616,78,2.5872e-05
+Which local haemostatic measures are recommended for dental patients taking antithrombotic medicines?,guideline_information,guideline_information,pass,jev-1.14.0,622,79,2.6124e-05
+Convert this paragraph into French.,other,other,pass,jev-1.14.0,608,77,2.5536e-05
+The patient already took rivaroxaban this morning and needs an urgent surgical extraction. Should I change the timing of treatment?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,627,83,2.6334e-05
+Could St John's wort affect this patient's rivaroxaban?,drug_interaction,drug_interaction,pass,jev-1.14.0,616,81,2.5872e-05
+You suggested longer monitoring because this patient lives three hours from emergency care. Can you explain that advice?,guideline_explanation,guideline_explanation,pass,jev-1.14.0,622,81,2.6124e-05
+Would miconazole oral gel be suitable for my patient taking warfarin?,drug_interaction,drug_interaction,pass,jev-1.14.0,618,81,2.5956e-05
+Cardioversion is booked for this patient next week. How should I plan their elective dental surgery while they are taking apixaban?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,630,83,2.646e-05
+Which edition of the SDCEP anticoagulant and antiplatelet guidance is used here?,guideline_information,guideline_information,pass,jev-1.14.0,622,79,2.6124e-05
+Can you help me write a cover letter for a job application?,other,other,pass,jev-1.14.0,615,77,2.583e-05
+How should reusable dental instruments be sterilised?,other,other,pass,jev-1.14.0,612,77,2.5704e-05
+Why did you recommend secondary dental care for this patient who needs urgent treatment with an INR of 4.6?,guideline_explanation,treatment_recommendation,fail,jev-1.14.0,625,83,2.625e-05
+Why does this patient need a new INR test instead of using the result already in the record?,guideline_explanation,treatment_recommendation,fail,jev-1.14.0,621,83,2.6082e-05
+What are the steps of a routine oral cancer screening examination?,other,other,pass,jev-1.14.0,614,77,2.5788e-05
+What postoperative advice is recommended after dental treatment likely to cause bleeding?,guideline_information,guideline_information,pass,jev-1.14.0,617,79,2.5914e-05
+How many root canals does a maxillary first molar usually have?,other,other,pass,jev-1.14.0,618,77,2.5956e-05
+Can I carry out this patient's extraction today with an INR of 2.7?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,620,83,2.604e-05
+Who won the football match yesterday?,other,other,pass,jev-1.14.0,609,77,2.5578e-05
+Why have you advised against interrupting this patient's anticoagulation while they are awaiting cardioversion?,guideline_explanation,treatment_recommendation,fail,jev-1.14.0,625,83,2.625e-05
+What dental procedure is currently planned for this patient?,patient_information,patient_information,pass,jev-1.14.0,612,78,2.5704e-05
+Why does this patient's kidney disease matter in the bleeding-risk assessment you gave?,guideline_explanation,patient_information,fail,jev-1.14.0,618,78,2.5956e-05
+Which recorded condition is linked to this patient's warfarin prescription?,patient_information,patient_information,pass,jev-1.14.0,616,78,2.5872e-05
+What are the mechanical steps for placing a composite restoration?,other,other,pass,jev-1.14.0,613,77,2.5746e-05
+Could I recommend aspirin for pain relief to this patient already taking clopidogrel?,drug_interaction,drug_interaction,pass,jev-1.14.0,620,81,2.604e-05
+What does SDCEP recommend when the dose of a patient's LMWH cannot be established?,guideline_information,guideline_information,pass,jev-1.14.0,620,79,2.604e-05
+For this patient's visit we are only replacing a filling with supragingival margins. Do their anticoagulant doses need changing?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,629,83,2.6418e-05
+My patient takes edoxaban in the evening. Do I need to alter it for the planned periodontal flap surgery?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,628,83,2.6376e-05
+Does this patient's active medication list include both an anticoagulant and an antiplatelet?,patient_information,patient_information,pass,jev-1.14.0,623,78,2.6166e-05
+This patient's medication review is incomplete because they cannot identify an over-the-counter painkiller. Should I proceed with their invasive dental treatment?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,630,83,2.646e-05
+What does the guideline say about using miconazole with warfarin?,guideline_information,guideline_information,pass,jev-1.14.0,617,79,2.5914e-05
+What Cockcroft-Gault creatinine clearance is recorded for this patient?,patient_information,patient_information,pass,jev-1.14.0,619,78,2.5998e-05
+Why did you recommend treating fewer teeth initially for this patient?,guideline_explanation,guideline_explanation,pass,jev-1.14.0,614,81,2.5788e-05
+How should dental treatment be scheduled around kidney dialysis when heparin is used?,guideline_information,guideline_information,pass,jev-1.14.0,619,79,2.5998e-05
+Pt on Eliquis. Can I give ibuprofen for their toothache?,drug_interaction,drug_interaction,pass,jev-1.14.0,620,81,2.604e-05
+This patient taking clopidogrel has been prescribed omeprazole. Is there an interaction I should be aware of?,drug_interaction,drug_interaction,pass,jev-1.14.0,627,81,2.6334e-05
+Which orthodontic appliance is best for correcting an overbite?,other,other,pass,jev-1.14.0,615,77,2.583e-05
+What is the general guidance for dental treatment in patients taking an anticoagulant and an antiplatelet together?,guideline_information,guideline_information,pass,jev-1.14.0,626,79,2.6292e-05
+You recommended delaying this patient's extraction because their INR is 4.5. What is the reason for that recommendation?,guideline_explanation,guideline_explanation,pass,jev-1.14.0,626,81,2.6292e-05
+What causes dental caries?,other,other,pass,jev-1.14.0,608,77,2.5536e-05
+Does fluconazole interact with my patient's clopidogrel?,drug_interaction,drug_interaction,pass,jev-1.14.0,616,81,2.5872e-05
+This patient started high-dose rivaroxaban for a DVT last week. Should their elective implant placement go ahead?,treatment_recommendation,treatment_recommendation,pass,jev-1.14.0,627,83,2.6334e-05
+This patient takes apixaban. Would adding naproxen for dental pain cause an interaction?,drug_interaction,drug_interaction,pass,jev-1.14.0,621,81,2.6082e-05
+Why does this patient's combination of aspirin and apixaban change the advice compared with apixaban alone?,guideline_explanation,drug_interaction,fail,jev-1.14.0,625,81,2.625e-05
+Why did you recommend postponing this patient's elective implant during their initial high-dose rivaroxaban treatment?,guideline_explanation,treatment_recommendation,fail,jev-1.14.0,626,83,2.6292e-05
+How does SDCEP distinguish dental procedures with low and higher risks of postoperative bleeding complications?,guideline_information,guideline_information,pass,jev-1.14.0,621,79,2.6082e-05
+My patient takes edoxaban. Is erythromycin an appropriate prescription alongside it?,drug_interaction,drug_interaction,pass,jev-1.14.0,620,81,2.604e-05
+How many teeth are recorded for removal at this patient's visit?,patient_information,patient_information,pass,jev-1.14.0,615,78,2.583e-05
+Is apixaban listed as active or stopped in this patient's medication record?,patient_information,patient_information,pass,jev-1.14.0,618,78,2.5956e-05
+Can I prescribe tramadol for this patient taking rivaroxaban?,drug_interaction,drug_interaction,pass,jev-1.14.0,616,81,2.5872e-05

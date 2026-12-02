@@ -26,10 +26,13 @@ def get_recommendation_subaspects(assessed_context):
     antiplatelet_ingredients = []
     has_anticoagulant = False
     has_antiplatelet = False
+    has_doac = False
     for medication in medications:
         if medication.get("terminology_status", "") != "mapped":
             continue
         medication_class = medication.get("medication_class", "")
+        if medication_class == "doac":
+            has_doac = True
         ingredient_name = normalize_value(medication.get("ingredient_name", ""))
         if medication_class in ["doac", "vitamin_k_antagonist", "low_molecular_weight_heparin", "unfractionated_heparin"]:
             has_anticoagulant = True
@@ -46,6 +49,21 @@ def get_recommendation_subaspects(assessed_context):
         add_subaspect(selected_subaspects, "assess_bleeding_history")
     if patient_safety.get("therapy_must_not_be_interrupted", "") == "yes":
         add_subaspect(selected_subaspects,"therapy_that_should_not_be_interrupted")
+    if (
+            has_doac
+            and patient_safety.get(
+        "anticoagulation_for_cardioversion", ""
+    ) == "yes"
+    ):
+        add_subaspect(selected_subaspects, "cardioversion_and_doac")
+
+    if patient_safety.get(
+            "limited_access_to_emergency_care", ""
+    ) == "yes":
+        add_subaspect(
+            selected_subaspects,
+            "remote_and_rural_bleeding_management"
+        )
     if has_anticoagulant and has_antiplatelet:
         add_subaspect( selected_subaspects,"dental_treatment_with_combination_therapy")
         if ( patient_safety.get("antithrombotic_treatment_duration") == "time_limited" and patient_safety.get("urgent_dental_procedure") == "no"):
