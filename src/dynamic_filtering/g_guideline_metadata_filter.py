@@ -49,21 +49,13 @@ def get_recommendation_subaspects(assessed_context):
         add_subaspect(selected_subaspects, "assess_bleeding_history")
     if patient_safety.get("therapy_must_not_be_interrupted", "") == "yes":
         add_subaspect(selected_subaspects,"therapy_that_should_not_be_interrupted")
-    if (
-            has_doac
-            and patient_safety.get(
-        "anticoagulation_for_cardioversion", ""
-    ) == "yes"
-    ):
-        add_subaspect(selected_subaspects, "cardioversion_and_doac")
+    if has_doac and patient_safety.get("anticoagulation_for_cardioversion", "") == "yes":
+        add_subaspect(selected_subaspects,
+                      "cardioversion_and_doac")
 
-    if patient_safety.get(
-            "limited_access_to_emergency_care", ""
-    ) == "yes":
-        add_subaspect(
-            selected_subaspects,
-            "remote_and_rural_bleeding_management"
-        )
+    if patient_safety.get("limited_access_to_emergency_care", "") == "yes":
+        add_subaspect(selected_subaspects,
+                      "remote_and_rural_bleeding_management")
     if has_anticoagulant and has_antiplatelet:
         add_subaspect( selected_subaspects,"dental_treatment_with_combination_therapy")
         if ( patient_safety.get("antithrombotic_treatment_duration") == "time_limited" and patient_safety.get("urgent_dental_procedure") == "no"):

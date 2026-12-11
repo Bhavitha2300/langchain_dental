@@ -224,7 +224,6 @@ def find_blocking_reasons(assessed_context):
     for medication in medications:
         terminology_status = medication.get("terminology_status", "")
         medication_class = medication.get("medication_class", "")
-        ingredient_name = medication.get("ingredient_name", "")
         if (terminology_status != "mapped"
                 and terminology_status not in NON_BLOCKING_TERMINOLOGY_STATUSES):
             blocking_reasons.append({"reason": terminology_status,
@@ -235,7 +234,6 @@ def find_blocking_reasons(assessed_context):
         blocking_reasons.append({"reason": "antithrombotic_not_mapped",
                                  "message": "No supported anticoagulant or antiplatelet medication was mapped."})
     anticoagulants = []
-    antiplatelets = []
     for medication in mapped_antithrombotic_medications:
         medication_class = medication.get("medication_class", "")
         ingredient_name = normalize_value(medication.get("ingredient_name", ""))

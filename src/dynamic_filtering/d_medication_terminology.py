@@ -51,11 +51,7 @@ def find_medication_details_from_value_sets(ingredient_code, value_sets):
     return {"medication_class": "", "medication_key": ""}
 
 
-def find_medication_class_from_value_sets(ingredient_code, value_sets):
-    medication_details = find_medication_details_from_value_sets(ingredient_code,value_sets)
-    return medication_details.get("medication_class", "")
-
-# adding the medicaiton class, ingredient to the fhir patient data
+# adding the medication class, ingredient to the fhir patient data
 def add_medication_class_to_fhir_patient_data(patient_id):
     fhir_patient_data =  get_fhir_patient_data(patient_id)
     value_sets = load_value_sets()
